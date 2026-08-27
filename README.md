@@ -22,3 +22,12 @@
 - [x] Clerk with Convex
 - [x] Auth UI
 - [x] Route Protection
+
+3. Organization
+
+- [ ] Add organization in clerk
+- [ ] Add organization view
+
+4. Error Tracking
+
+- [ ] Add Sentry
