@@ -11,6 +11,8 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@clerk/nuxt": "^3.0.15",
+    "@clerk/vue": "^2.4.33",
     "@echo/backend": "workspace:*",
     "@echo/env": "workspace:*",
     "@echo/ui": "workspace:*",

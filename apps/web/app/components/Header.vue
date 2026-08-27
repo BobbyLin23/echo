@@ -30,10 +30,25 @@ function toggleColorMode() {
         </NuxtLink>
       </nav>
 
-      <Button variant="ghost" size="icon" aria-label="Toggle color mode" @click="toggleColorMode">
-        <Sun v-if="isDark" class="size-4" />
-        <Moon v-else class="size-4" />
-      </Button>
+      <div class="flex items-center gap-2">
+        <Button variant="ghost" size="icon" aria-label="Toggle color mode" @click="toggleColorMode">
+          <Sun v-if="isDark" class="size-4" />
+          <Moon v-else class="size-4" />
+        </Button>
+
+        <!-- Clerk registers Show/SignInButton/SignUpButton/UserButton globally. -->
+        <Show when="signed-out">
+          <SignInButton mode="modal">
+            <Button variant="ghost" size="sm">Sign in</Button>
+          </SignInButton>
+          <SignUpButton mode="modal">
+            <Button size="sm">Sign up</Button>
+          </SignUpButton>
+        </Show>
+        <Show when="signed-in">
+          <UserButton />
+        </Show>
+      </div>
     </div>
   </header>
 </template>

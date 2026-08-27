@@ -4,8 +4,10 @@
 
 This is a pnpm 11 Turborepo monorepo:
 
-- `apps/web`: Nuxt 4 frontend, Vue, Tailwind CSS, and Nuxt UI.
+- `apps/web`: Nuxt 4 frontend, Vue, Tailwind CSS v4, and Clerk authentication.
 - `packages/backend`: Convex functions and generated Convex client/server types.
+- `packages/ui`: shadcn-vue components, imported as
+  `@echo/ui/components/ui/<name>/<Component>.vue`. There is no barrel export.
 - `packages/env`: shared environment-variable validation.
 - `packages/config`: shared TypeScript configuration.
 
@@ -25,6 +27,24 @@ packages rather than reaching across unrelated package directories.
   hand-editing generated files.
 - Preserve user changes already present in the working tree. Keep changes
   focused and avoid unrelated formatting or dependency updates.
+
+## Authentication
+
+Clerk authenticates the web app and Convex validates its tokens. Convex only
+ships a Clerk provider for React, and `convex-vue` exposes no auth API, so the
+bridge is hand-written in `apps/web/app/plugins/`: one plugin calls
+`ConvexClient.setAuth` with Clerk tokens on the client, and a `.server.ts`
+plugin forwards the request's token to the Convex HTTP client that `convex-vue`
+uses while rendering.
+
+- Gate Convex queries on `useConvexAuth()`, not Clerk's `useAuth()`. Clerk
+  reports a session before Convex has validated the token, so Clerk's state
+  leaves a window where authenticated queries still run unauthenticated.
+- `CLERK_JWT_ISSUER_DOMAIN` is a Convex deployment variable, not a `.env` value.
+  Set it with `pnpm exec convex env set` from `packages/backend`; `convex
+  codegen` fails while it is unset.
+- Read the caller's identity in Convex through `ctx.auth.getUserIdentity()`, and
+  validate `args` and `returns` on every function.
 
 ## Common commands
 

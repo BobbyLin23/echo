@@ -9,7 +9,7 @@ export default defineNuxtConfig({
   experimental: {
     payloadExtraction: "client",
   },
-  modules: ["convex-nuxt"],
+  modules: ["convex-nuxt", "@clerk/nuxt"],
   css: ["~/assets/css/main.css"],
   alias: {
     "#": fileURLToPath(new URL("../../packages/ui/src", import.meta.url)),
@@ -23,5 +23,20 @@ export default defineNuxtConfig({
   },
   convex: {
     url: process.env.NUXT_PUBLIC_CONVEX_URL,
+  },
+  clerk: {
+    signInUrl: "/sign-in",
+    signUpUrl: "/sign-up",
+    afterSignOutUrl: "/sign-in",
+    signInFallbackRedirectUrl: "/",
+    signUpFallbackRedirectUrl: "/",
+  },
+  typescript: {
+    tsConfig: {
+      compilerOptions: {
+        noUnusedLocals: true,
+        noUnusedParameters: true,
+      },
+    },
   },
 });

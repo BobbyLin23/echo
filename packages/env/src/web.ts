@@ -15,6 +15,10 @@ const convexUrlSchema = (exampleHost: string) =>
 export const env = createEnv({
   client: {
     NUXT_PUBLIC_CONVEX_URL: convexUrlSchema("example.convex.cloud"),
+    NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY: z.string().startsWith("pk_"),
+  },
+  server: {
+    NUXT_CLERK_SECRET_KEY: z.string().startsWith("sk_"),
   },
   emptyStringAsUndefined: true,
 });
