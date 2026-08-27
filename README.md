@@ -10,7 +10,7 @@
 ## Todos
 
 1. Project Setup
-  - [ ] Editor Setup
-  - [ ] Convex Setup
-  - [ ] Agents Setup
+  - [x] Editor Setup
+  - [x] Convex Setup
+  - [x] Agents Setup
   - [ ] UI Refactor: Change Nuxt UI to Shadcn Vue
