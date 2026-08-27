@@ -1,5 +1,11 @@
 {
   // https://nuxt.com/docs/guide/concepts/typescript
+  "compilerOptions": {
+    "paths": {
+      "@echo/ui": ["../../packages/ui/src"],
+      "@echo/ui/*": ["../../packages/ui/src/*"]
+    }
+  },
   "files": [],
   "references": [
     {

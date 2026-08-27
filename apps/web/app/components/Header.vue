@@ -1,25 +1,39 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from "@nuxt/ui";
+import Button from "@echo/ui/components/ui/button/Button.vue";
+import { Moon, Sun } from "lucide-vue-next";
 
 const route = useRoute();
 
-const items = computed<NavigationMenuItem[]>(() => [
-  { label: "Home", to: "/", active: route.path === "/" },
-]);
+const isDark = ref(false);
+
+onMounted(() => {
+  isDark.value = document.documentElement.classList.contains("dark");
+});
+
+function toggleColorMode() {
+  isDark.value = !isDark.value;
+  document.documentElement.classList.toggle("dark", isDark.value);
+  localStorage.setItem("theme", isDark.value ? "dark" : "light");
+}
 </script>
 
 <template>
-  <UHeader>
-    <template #left>
-      <UNavigationMenu :items="items" />
-    </template>
+  <header class="border-b">
+    <div class="container mx-auto flex h-16 items-center justify-between px-4">
+      <nav class="flex items-center gap-6">
+        <NuxtLink
+          to="/"
+          class="text-sm font-medium"
+          :class="{ 'text-primary': route.path === '/' }"
+        >
+          Home
+        </NuxtLink>
+      </nav>
 
-    <template #right>
-      <UColorModeButton />
-    </template>
-
-    <template #body>
-      <UNavigationMenu :items="items" orientation="vertical" class="-mx-2.5" />
-    </template>
-  </UHeader>
+      <Button variant="ghost" size="icon" aria-label="Toggle color mode" @click="toggleColorMode">
+        <Sun v-if="isDark" class="size-4" />
+        <Moon v-else class="size-4" />
+      </Button>
+    </div>
+  </header>
 </template>

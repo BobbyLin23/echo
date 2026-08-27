@@ -1,10 +1,8 @@
-<script setup></script>
+<script lang="ts" setup></script>
 
 <template>
-  <div>
-    <Header />
-    <UMain>
-      <slot />
-    </UMain>
-  </div>
+  <Header />
+  <main>
+    <slot />
+  </main>
 </template>

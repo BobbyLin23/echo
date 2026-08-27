@@ -4,9 +4,7 @@
   <NuxtAnnouncer />
   <NuxtRouteAnnouncer />
   <NuxtLoadingIndicator />
-  <UApp>
-    <NuxtLayout>
-      <NuxtPage />
-    </NuxtLayout>
-  </UApp>
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
 </template>

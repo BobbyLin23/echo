@@ -13,4 +13,4 @@
   - [x] Editor Setup
   - [x] Convex Setup
   - [x] Agents Setup
-  - [ ] UI Refactor: Change Nuxt UI to Shadcn Vue
+  - [x] UI Refactor: Change Nuxt UI to Shadcn Vue

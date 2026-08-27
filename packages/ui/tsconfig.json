@@ -1,0 +1,10 @@
+{
+  "extends": "@echo/config/tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@echo/ui": ["./src"],
+      "@echo/ui/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.vue"]
+}
