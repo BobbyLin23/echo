@@ -10,7 +10,7 @@ export default defineNuxtConfig({
   modules: ["@nuxt/ui", "convex-nuxt"],
   css: ["~/assets/css/main.css"],
   devServer: {
-    port: 3001,
+    port: 3091,
   },
   convex: {
     url: process.env.NUXT_PUBLIC_CONVEX_URL,
