@@ -2,8 +2,6 @@
 import { Loader2Icon, XCircleIcon } from "lucide-vue-next";
 
 const { isAuthenticated, isLoading } = useConvexAuth();
-
-let a = 1;
 </script>
 
 <template>

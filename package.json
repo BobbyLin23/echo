@@ -13,7 +13,7 @@
     "dev:web": "turbo run dev -F web --",
     "dev:server": "turbo run dev -F @echo/backend --",
     "dev:setup": "turbo run dev:setup -F @echo/backend --",
-    "check": "oxlint && oxfmt --write"
+    "check": "biome check --write ."
   },
   "dependencies": {
     "@echo/env": "workspace:*",
@@ -24,8 +24,7 @@
     "@echo/config": "workspace:*",
     "@types/node": "catalog:",
     "lefthook": "^2.1.10",
-    "oxfmt": "^0.63.0",
-    "oxlint": "^1.78.0",
+    "@biomejs/biome": "^2.5.10",
     "turbo": "^2.10.7",
     "typescript": "catalog:"
   },

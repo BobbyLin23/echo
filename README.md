@@ -18,7 +18,7 @@
 
 2. Clerk Auth
 
-- [ ] Add Clerk in nuxt
-- [ ] Clerk with Convex
-- [ ] Auth UI
-- [ ] Route Protection
+- [x] Add Clerk in nuxt
+- [x] Clerk with Convex
+- [x] Auth UI
+- [x] Route Protection

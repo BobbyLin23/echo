@@ -31,7 +31,12 @@ function toggleColorMode() {
       </nav>
 
       <div class="flex items-center gap-2">
-        <Button variant="ghost" size="icon" aria-label="Toggle color mode" @click="toggleColorMode">
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Toggle color mode"
+          @click="toggleColorMode"
+        >
           <Sun v-if="isDark" class="size-4" />
           <Moon v-else class="size-4" />
         </Button>

@@ -17,10 +17,21 @@ export default defineNuxtPlugin((nuxtApp) => {
   if (import.meta.client) {
     nuxtApp.vueApp.runWithContext(() => {
       const convex = useConvexClient();
-      const { getToken, isLoaded, isSignedIn, orgId, orgRole, sessionClaims, sessionId } =
-        useAuth();
+      const {
+        getToken,
+        isLoaded,
+        isSignedIn,
+        orgId,
+        orgRole,
+        sessionClaims,
+        sessionId,
+      } = useAuth();
 
-      const fetchToken = async ({ forceRefreshToken }: { forceRefreshToken: boolean }) => {
+      const fetchToken = async ({
+        forceRefreshToken,
+      }: {
+        forceRefreshToken: boolean;
+      }) => {
         try {
           // Clerk's Convex integration already mints tokens with a "convex"
           // audience; only the older JWT-template setup needs `template`.

@@ -2,45 +2,104 @@
   "languages": {
     "Vue.js": {
       "format_on_save": "on",
-      "language_servers": ["!eslint", "!biome", "..."],
+      "language_servers": ["biome", "!eslint", "!oxlint", "!oxfmt", "..."],
       "formatter": [
         {
           "language_server": {
-            "name": "oxfmt"
+            "name": "biome"
           }
-        },
-        {
-          "code_action": "source.fixAll.oxc",
         }
-      ]
+      ],
+      "code_actions_on_format": {
+        "source.fixAll.biome": true,
+        "source.organizeImports.biome": true
+      },
     },
     "TypeScript": {
       "format_on_save": "on",
-      "language_servers": ["!eslint", "!biome", "..."],
+      "language_servers": ["biome", "!eslint", "!oxlint", "!oxfmt", "..."],
       "formatter": [
         {
           "language_server": {
-            "name": "oxfmt"
+            "name": "biome"
           }
-        },
-        {
-          "code_action": "source.fixAll.oxc",
         }
-      ]
+      ],
+      "code_actions_on_format": {
+        "source.fixAll.biome": true,
+        "source.organizeImports.biome": true
+      },
+      "prettier": {
+        "allowed": false
+      }
+    },
+    "JavaScript": {
+      "format_on_save": "on",
+      "language_servers": ["biome", "!eslint", "..."],
+      "formatter": [
+        {
+          "language_server": {
+            "name": "biome"
+          }
+        }
+      ],
+      "code_actions_on_format": {
+        "source.fixAll.biome": true,
+        "source.organizeImports.biome": true
+      },
+      "prettier": {
+        "allowed": false
+      }
+    },
+    "CSS": {
+      "format_on_save": "on",
+      "language_servers": ["biome", "..."],
+      "formatter": [
+        {
+          "language_server": {
+            "name": "biome"
+          }
+        }
+      ],
+      "prettier": {
+        "allowed": false
+      }
     },
     "JSON": {
-      "language_servers": ["!eslint", "!biome", "..."],
       "format_on_save": "on",
+      "language_servers": ["biome", "!eslint", "..."],
       "formatter": [
         {
           "language_server": {
-            "name": "oxfmt"
+            "name": "biome"
           }
         }
-      ]
+      ],
+      "prettier": {
+        "allowed": false
+      }
     },
+    "JSONC": {
+      "format_on_save": "on",
+      "language_servers": ["biome", "!eslint", "..."],
+      "formatter": [
+        {
+          "language_server": {
+            "name": "biome"
+          }
+        }
+      ],
+      "prettier": {
+        "allowed": false
+      }
+    }
   },
   "lsp": {
+    "biome": {
+      "settings": {
+        "require_config_file": true
+      }
+    },
     "tailwindcss-language-server": {
       "settings": {
         "includeLanguages": {
