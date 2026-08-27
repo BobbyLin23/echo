@@ -1,0 +1,33 @@
+{
+  "name": "echo",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "check-types": "turbo run check-types",
+    "dev:web": "turbo run dev -F web --",
+    "dev:server": "turbo run dev -F @echo/backend --",
+    "dev:setup": "turbo run dev:setup -F @echo/backend --",
+    "check": "oxlint && oxfmt --write"
+  },
+  "dependencies": {
+    "@echo/env": "workspace:*",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@echo/config": "workspace:*",
+    "@types/node": "catalog:",
+    "lefthook": "^2.1.10",
+    "oxfmt": "^0.63.0",
+    "oxlint": "^1.78.0",
+    "turbo": "^2.10.7",
+    "typescript": "catalog:"
+  },
+  "packageManager": "pnpm@11.22.0"
+}
