@@ -50,8 +50,8 @@ export const add = mutation({
       throw new Error("Not authenticated");
     }
 
-    const org = identity["o"] as { id?: string } | undefined;
-    const orgId = org?.id ?? (identity["org_id"] as string | undefined);
+    const org = identity.o as { id?: string } | undefined;
+    const orgId = org?.id ?? (identity.org_id as string | undefined);
 
     if (!orgId) {
       throw new Error("Missing organization");

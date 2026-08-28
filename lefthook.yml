@@ -2,8 +2,12 @@
 # https://github.com/evilmartians/lefthook
 
 pre-commit:
-  parallel: true
+  parallel: false
   jobs:
+    - name: prettier-tailwind
+      glob: "**/*.{vue,jsx,tsx}"
+      run: pnpm exec prettier --write {staged_files}
+      stage_fixed: true
     - name: biome
       run: pnpm biome check --write {staged_files}
       stage_fixed: true

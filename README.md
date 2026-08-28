@@ -31,3 +31,7 @@
 4. Error Tracking
 
 - [ ] Add Sentry
+
+5. Add ai voice assistant
+
+- [ ] Add vapi

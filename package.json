@@ -13,7 +13,8 @@
     "dev:web": "turbo run dev -F web --",
     "dev:server": "turbo run dev -F @echo/backend --",
     "dev:setup": "turbo run dev:setup -F @echo/backend --",
-    "check": "biome check --write ."
+    "check": "biome check --write .",
+    "fix:classes": "prettier --write \"**/*.vue\" && biome check --write apps packages"
   },
   "dependencies": {
     "@echo/env": "workspace:*",
@@ -21,10 +22,12 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.5.10",
     "@echo/config": "workspace:*",
     "@types/node": "catalog:",
     "lefthook": "^2.1.10",
-    "@biomejs/biome": "^2.5.10",
+    "prettier": "^3.9.6",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "turbo": "^2.10.7",
     "typescript": "catalog:"
   },

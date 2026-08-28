@@ -47,14 +47,7 @@
         "useVueMultiWordComponentNames": "off"
       },
       "nursery": {
-        "useSortedClasses": {
-          "level": "info",
-          "fix": "safe",
-          "options": {
-            "attributes": ["class"],
-            "functions": ["cn", "clsx", "cva", "tw"]
-          }
-        }
+        "useSortedClasses": "off"
       }
     }
   },

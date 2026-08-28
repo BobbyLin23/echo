@@ -55,6 +55,13 @@
       "skillPath": "skills/convex-security-check/SKILL.md",
       "computedHash": "b53e061304bb81d037c6dd4e38762d27a596523bcbeab43c58e0b05140449802"
     },
+    "sentry-cli": {
+      "source": "cli.sentry.dev",
+      "sourceUrl": "https://cli.sentry.dev",
+      "sourceType": "well-known",
+      "computedHash": "8b4de2da0f86cba77ba54a206d6ae3f332dfe9d7e7b08a8d5bb5ebf9c2778db6",
+      "wellKnownDigest": "sha256:1879bb7d9789e739fed92b9fcbfc197d5185ed821973f7a1454df2cbd5293d4c"
+    },
     "shadcn-vue": {
       "source": "unovue/shadcn-vue",
       "sourceType": "github",

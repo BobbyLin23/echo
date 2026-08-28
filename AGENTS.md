@@ -43,6 +43,18 @@ uses while rendering.
 - `CLERK_JWT_ISSUER_DOMAIN` is a Convex deployment variable, not a `.env` value.
   Set it with `pnpm exec convex env set` from `packages/backend`; `convex
   codegen` fails while it is unset.
+
+## Error tracking
+
+Sentry is wired into `apps/web` through the `@sentry/nuxt` module
+(`@sentry/nuxt/module` in `nuxt.config.ts`) with client/server config files at
+`apps/web/sentry.client.config.ts` and `apps/web/sentry.server.config.ts`. The
+build uploads sourcemaps to the `chestnut-studio/echo` Sentry project.
+
+- `NUXT_PUBLIC_SENTRY_DSN` (client) and `SENTRY_AUTH_TOKEN` (server, used for
+  sourcemap uploads during build) are validated in `packages/env`.
+- Sentry needs its auth token during `pnpm build`; the build fails on sourcemap
+  upload if `SENTRY_AUTH_TOKEN` is unset or expired.
 - Read the caller's identity in Convex through `ctx.auth.getUserIdentity()`, and
   validate `args` and `returns` on every function.
 

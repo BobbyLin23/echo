@@ -8,12 +8,12 @@ const { mutate: addUser } = useConvexMutation(api.users.add);
 </script>
 
 <template>
-  <div class="flex flex-col items-center justify-center min-h-svh">
+  <div class="flex min-h-svh flex-col items-center justify-center">
     <p>apps/web</p>
     <UserButton />
     <OrganizationSwitcher hide-personal />
     <Button @click="() => addUser({})">Add</Button>
-    <div class="max-w-sm w-full mx-auto">
+    <div class="mx-auto w-full max-w-sm">
       {{ JSON.stringify(users, null, 2) }}
     </div>
   </div>

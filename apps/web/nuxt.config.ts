@@ -9,8 +9,20 @@ export default defineNuxtConfig({
   experimental: {
     payloadExtraction: "client",
   },
-  modules: ["convex-nuxt", "@clerk/nuxt"],
+  modules: ["convex-nuxt", "@clerk/nuxt", "@sentry/nuxt/module"],
   css: ["~/assets/css/main.css"],
+  sourcemap: {
+    client: "hidden",
+  },
+  sentry: {
+    org: "chestnut-studio",
+    project: "echo",
+    authToken: process.env.SENTRY_AUTH_TOKEN,
+    telemetry: false,
+    sourcemaps: {
+      filesToDeleteAfterUpload: [".output/**/public/**/*.map"],
+    },
+  },
   alias: {
     "#": fileURLToPath(new URL("../../packages/ui/src", import.meta.url)),
     "@echo/ui": fileURLToPath(

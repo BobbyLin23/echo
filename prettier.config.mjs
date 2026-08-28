@@ -1,0 +1,6 @@
+/** @type {import("prettier").Config} */
+export default {
+  plugins: ["prettier-plugin-tailwindcss"],
+  tailwindFunctions: ["cn", "clsx", "cva", "tw"],
+  tailwindAttributes: ["class"],
+};

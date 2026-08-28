@@ -16,6 +16,7 @@
     "@echo/backend": "workspace:*",
     "@echo/env": "workspace:*",
     "@echo/ui": "workspace:*",
+    "@sentry/nuxt": "^10.71.0",
     "convex": "catalog:",
     "convex-nuxt": "0.1.5",
     "convex-vue": "^0.1.5",
