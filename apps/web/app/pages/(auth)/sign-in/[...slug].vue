@@ -5,5 +5,5 @@ definePageMeta({
 </script>
 
 <template>
-  <SignIn />
+  <SignIn routing="hash" />
 </template>

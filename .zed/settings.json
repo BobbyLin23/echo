@@ -2,7 +2,7 @@
   "languages": {
     "Vue.js": {
       "format_on_save": "on",
-      "language_servers": ["biome", "!eslint", "!oxlint", "!oxfmt", "..."],
+      "language_servers": ["vtsls", "biome", "!eslint", "..."],
       "formatter": [
         {
           "language_server": {

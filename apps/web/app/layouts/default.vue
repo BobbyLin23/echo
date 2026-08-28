@@ -1,7 +1,9 @@
 <script lang="ts" setup></script>
 
 <template>
-  <main>
-    <slot />
-  </main>
+  <AuthGuard>
+    <OrganizationGuard>
+      <slot />
+    </OrganizationGuard>
+  </AuthGuard>
 </template>

@@ -1,5 +1,5 @@
 import { v } from "convex/values";
-import { query } from "./_generated/server";
+import { mutation, query } from "./_generated/server";
 
 /**
  * Returns the identity Convex extracted from the caller's Clerk token, or null
@@ -29,5 +29,38 @@ export const currentUser = query({
       email: identity.email ?? null,
       name: identity.name ?? null,
     };
+  },
+});
+
+export const getMany = query({
+  args: {},
+  handler: async (ctx) => {
+    const users = await ctx.db.query("users").collect();
+
+    return users;
+  },
+});
+
+export const add = mutation({
+  args: {},
+  handler: async (ctx) => {
+    const identity = await ctx.auth.getUserIdentity();
+
+    if (identity === null) {
+      throw new Error("Not authenticated");
+    }
+
+    const org = identity["o"] as { id?: string } | undefined;
+    const orgId = org?.id ?? (identity["org_id"] as string | undefined);
+
+    if (!orgId) {
+      throw new Error("Missing organization");
+    }
+
+    const userId = await ctx.db.insert("users", {
+      name: "Test",
+    });
+
+    return userId;
   },
 });

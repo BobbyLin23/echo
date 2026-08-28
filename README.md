@@ -25,8 +25,8 @@
 
 3. Organization
 
-- [ ] Add organization in clerk
-- [ ] Add organization view
+- [x] Add organization in clerk
+- [x] Add organization view
 
 4. Error Tracking
 
