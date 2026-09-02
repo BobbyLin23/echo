@@ -34,4 +34,9 @@
 
 5. Add ai voice assistant
 
-- [ ] Add vapi
+- [x] Add vapi
+
+6. Dashboard Layout
+
+- [x] Sidebar
+- [x] Dashboard Layout
