@@ -30,7 +30,7 @@
 
 4. Error Tracking
 
-- [ ] Add Sentry
+- [x] Add Sentry
 
 5. Add ai voice assistant
 

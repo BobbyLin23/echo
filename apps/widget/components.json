@@ -1,0 +1,19 @@
+{
+  "$schema": "https://shadcn-vue.com/schema.json",
+  "style": "default",
+  "iconLibrary": "lucide",
+  "typescript": true,
+  "tailwind": {
+    "config": "",
+    "css": "app/assets/css/main.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "aliases": {
+    "components": "@echo/ui/components",
+    "utils": "@echo/ui/lib/utils",
+    "ui": "@echo/ui/components/ui",
+    "lib": "@echo/ui/lib",
+    "composables": "@echo/ui/composables"
+  }
+}

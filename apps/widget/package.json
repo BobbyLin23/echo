@@ -1,0 +1,35 @@
+{
+  "name": "widget",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "check-types": "nuxt typecheck",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@echo/backend": "workspace:*",
+    "@echo/env": "workspace:*",
+    "@echo/ui": "workspace:*",
+    "@vapi-ai/web": "^2.7.0",
+    "convex": "catalog:",
+    "convex-nuxt": "0.1.5",
+    "convex-vue": "^0.1.5",
+    "dotenv": "catalog:",
+    "lucide-vue-next": "^0.511.0",
+    "nuxt": "^4.5.1",
+    "vue": "^3.5.40",
+    "vue-router": "^5.2.0",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@echo/config": "workspace:*",
+    "@tailwindcss/vite": "^4.3.3",
+    "tailwindcss": "^4.3.3",
+    "typescript": "catalog:",
+    "vue-tsc": "^3.3.8"
+  }
+}
