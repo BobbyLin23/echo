@@ -5,7 +5,7 @@
   "typescript": true,
   "tailwind": {
     "config": "",
-    "css": "app/assets/css/main.css",
+    "css": "../../packages/ui/src/styles/main.css",
     "baseColor": "neutral",
     "cssVariables": true
   },

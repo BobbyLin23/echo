@@ -13,7 +13,7 @@ export default defineNuxtConfig({
   convex: {
     url: process.env.NUXT_PUBLIC_CONVEX_URL,
   },
-  css: ["~/assets/css/main.css"],
+  css: ["@echo/ui/styles/main.css"],
   sourcemap: {
     client: "hidden",
   },

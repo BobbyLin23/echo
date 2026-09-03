@@ -1,10 +1,11 @@
 <script lang="ts" setup>
 import { SidebarProvider } from "@echo/ui/components/ui/sidebar";
 import { useCookies } from "@vueuse/integrations/useCookies";
+import { SIDEBAR_COOKIE_NAME } from "#/components/ui/sidebar/utils";
 
-const cookie = useCookies(["sidebar_state"]);
+const cookie = useCookies([SIDEBAR_COOKIE_NAME]);
 
-const defaultOpen = computed(() => cookie.get("sidebar_state"));
+const defaultOpen = computed(() => cookie.get(SIDEBAR_COOKIE_NAME));
 </script>
 
 <template>

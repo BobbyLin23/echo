@@ -19,6 +19,7 @@ import {
   MicIcon,
   PaletteIcon,
 } from "lucide-vue-next";
+import { cn } from "#/lib/utils";
 
 const route = useRoute();
 
@@ -111,6 +112,7 @@ const isActive = (url: string) => {
                 as-child
                 :is-active="isActive(item.url)"
                 :tooltip="item.title"
+                :class="cn(isActive(item.url) && 'bg-linear-to-b from-sidebar-primary to-[#0b63f3]! text-sidebar-primary-foreground! hover:to-[#0b63f3]/90!')"
               >
                 <NuxtLink :href="item.url">
                   <component :is="item.icon" class="size-4" />
@@ -133,6 +135,7 @@ const isActive = (url: string) => {
                 as-child
                 :is-active="isActive(item.url)"
                 :tooltip="item.title"
+                :class="cn(isActive(item.url) && 'bg-linear-to-b from-sidebar-primary to-[#0b63f3]! text-sidebar-primary-foreground! hover:to-[#0b63f3]/90!')"
               >
                 <NuxtLink :href="item.url">
                   <component :is="item.icon" class="size-4" />
@@ -152,6 +155,7 @@ const isActive = (url: string) => {
                 as-child
                 :is-active="isActive(item.url)"
                 :tooltip="item.title"
+                :class="cn(isActive(item.url) && 'bg-linear-to-b from-sidebar-primary to-[#0b63f3]! text-sidebar-primary-foreground! hover:to-[#0b63f3]/90!')"
               >
                 <NuxtLink :href="item.url">
                   <component :is="item.icon" class="size-4" />

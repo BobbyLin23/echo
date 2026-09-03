@@ -9,8 +9,13 @@ export default defineNuxtConfig({
   experimental: {
     payloadExtraction: "client",
   },
-  modules: ["convex-nuxt", "@clerk/nuxt", "@sentry/nuxt/module", "@vueuse/nuxt"],
-  css: ["~/assets/css/main.css"],
+  modules: [
+    "convex-nuxt",
+    "@clerk/nuxt",
+    "@sentry/nuxt/module",
+    "@vueuse/nuxt",
+  ],
+  css: ["@echo/ui/styles/main.css"],
   sourcemap: {
     client: "hidden",
   },
